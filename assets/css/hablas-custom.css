@@ -1,0 +1,1049 @@
+/* =============================================
+   Hablas - CRM via WhatsApp
+   Custom Overrides (sem alterar paleta original)
+   ============================================= */
+
+/* ------ Logo ------ */
+.hablas-logo-link {
+  align-items: center;
+  display: inline-flex;
+  line-height: 0;
+  text-decoration: none !important;
+}
+
+.hablas-logo-link img {
+  display: block;
+  height: auto;
+  max-width: 170px;
+  width: 170px;
+}
+
+/* =====================================================================
+   HEADER — refeito do zero, limpo, alinhado com o container do site
+   ===================================================================== */
+
+/* Tira margens/border-radius herdados que criavam "caixinhas" no header */
+.main-header.header-style-one,
+.main-header.header-style-one[class] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.main-header .header-lower {
+  background: transparent;
+}
+
+/* Container do header acompanha o auto-container global (1350px) */
+.main-header.header-style-one .header-lower .main-box {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 28px 15px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.main-header.header-style-one .header-lower .main-box .nav-outer {
+  gap: 0 !important;
+  width: auto;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+}
+
+.main-header.header-style-one .header-lower .main-box .nav-outer .main-menu {
+  margin-left: auto;
+  margin-right: 32px;
+  top: 0;
+}
+
+/* Logo */
+.main-header .header-lower .logo-box {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.main-header .header-lower .logo .hablas-logo-link img {
+  display: block;
+  max-width: 150px;
+  width: 150px;
+  height: auto;
+}
+
+/* ----- Navegação ----- */
+.main-header.header-style-one .header-lower .main-menu .navigation {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-header.header-style-one .header-lower .main-menu .navigation > li {
+  float: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  position: static;
+}
+
+.main-header.header-style-one .header-lower .main-menu .navigation > li > a {
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--title-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 10px 0;
+  background: transparent !important;
+  border: 0 !important;
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.main-header.header-style-one .header-lower .main-menu .navigation > li > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: #21c4ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.main-header.header-style-one .header-lower .main-menu .navigation > li > a:hover,
+.main-header.header-style-one .header-lower .main-menu .navigation > li.current > a {
+  color: #fff;
+}
+
+.main-header.header-style-one .header-lower .main-menu .navigation > li > a:hover::after,
+.main-header.header-style-one .header-lower .main-menu .navigation > li.current > a::after {
+  transform: scaleX(1);
+}
+
+/* ----- Lado direito: Menu (hamburger) + CTA Entrar ----- */
+.main-header .header-lower .outer-box {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0;
+  height: auto;
+}
+
+.main-header .header-lower .outer-box .theme-btn,
+.main-header .header-lower .outer-box .ui-btn-outer {
+  display: none;
+}
+
+.main-header .header-lower .outer-box .menubars-text a {
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.main-header .header-lower .outer-box .menubars {
+  position: static;
+  top: auto;
+  right: auto;
+  width: 28px;
+  line-height: 0;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+  background: transparent;
+}
+
+.main-header .header-lower .outer-box .menubars span {
+  background: #fff;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.main-header .header-lower .outer-box .menubars span:nth-child(1) { width: 22px; }
+.main-header .header-lower .outer-box .menubars span:nth-child(2) { width: 28px; }
+.main-header .header-lower .outer-box .menubars span:nth-child(3) { width: 16px; }
+
+/* ===== Banner: fundo navy sólido + gradiente sutil. Padding-top extra
+   porque o header agora é absolute e flutua sobre o banner. ===== */
+.banner-section-one {
+  background-image: none !important;
+  background-color: #000428 !important;
+  position: relative;
+  overflow: hidden;
+  padding-top: 110px;
+}
+
+.banner-section-one::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 60% at 12% 18%, rgba(46, 88, 255, 0.32), transparent 60%),
+    radial-gradient(55% 50% at 88% 95%, rgba(33, 196, 255, 0.18), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.banner-section-one > .auto-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Sticky header (header que aparece ao rolar) ===== */
+.sticky-header {
+  background: rgba(0, 4, 40, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 30px rgba(0, 4, 40, 0.35);
+}
+
+.sticky-header .auto-container {
+  max-width: var(--container-width);
+  padding: 0 15px;
+}
+
+.sticky-header .inner-container {
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.sticky-header .logo .hablas-logo-link img {
+  max-height: 30px;
+  width: auto;
+  height: 30px;
+}
+
+.sticky-header .nav-outer {
+  align-items: center;
+  display: flex;
+  margin-left: auto;
+  gap: 32px;
+}
+
+.sticky-header .main-menu .navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticky-header .main-menu .navigation > li {
+  float: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.sticky-header .main-menu .navigation > li > a {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--title-font);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 0;
+  background: transparent !important;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.sticky-header .main-menu .navigation > li > a:hover,
+.sticky-header .main-menu .navigation > li.current > a {
+  color: #fff;
+}
+
+.sticky-header .hablas-login-btn {
+  display: inline-flex;
+  margin-left: 0;
+  padding: 10px 22px;
+  font-size: 15px;
+}
+
+/* Menu mobile/responsivo: esconde nav horizontal abaixo de 1200px */
+@media (max-width: 1199.98px) {
+  .main-header .header-lower .main-menu,
+  .sticky-header .main-menu {
+    display: none !important;
+  }
+  .sticky-header .nav-outer {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .main-header.header-style-one .header-lower .main-box {
+    padding: 18px 24px;
+  }
+  .sticky-header .auto-container {
+    padding: 0 24px;
+  }
+}
+
+.mobile-menu .nav-logo .hablas-logo-link,
+.sidebar-area .hablas-logo-link,
+.main-footer-one .hablas-logo-link {
+  padding: 0;
+}
+
+.mobile-menu .nav-logo .hablas-logo-link img,
+.sidebar-area .hablas-logo-link img,
+.main-footer-one .hablas-logo-link img {
+  max-width: 150px;
+  width: 150px;
+}
+
+.sticky-header .logo .hablas-logo-link img {
+  max-height: 32px;
+  width: 132px;
+}
+
+.hablas-login-btn {
+  align-items: center;
+  background: #2E58FF;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-family: var(--title-font);
+  font-size: 16px;
+  font-weight: 600;
+  gap: 9px;
+  line-height: 1;
+  margin-left: 28px;
+  padding: 13px 24px;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.hablas-login-btn:hover {
+  background: #000428;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.sticky-header .nav-outer {
+  align-items: center;
+  display: flex;
+}
+
+/* Garante que links de logo não quebrem layout */
+.logo-box .logo a,
+.sticky-header .logo a,
+.mobile-menu .nav-logo a,
+.offcanvas-header .logo { text-decoration: none; }
+
+/* ------ Team section — não relevante para SaaS ------ */
+.team-section-one { display: none; }
+
+/* ------ Recursos em Destaque (project-section-one) ------
+   O card branco sobreposto à imagem era cortado pelo overflow:hidden do .project-thumb
+   quando o conteúdo crescia. Aumenta a altura do thumb e usa object-fit no img. */
+.project-section-one .project-box-item .project-thumb {
+  min-height: 600px;
+  height: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.project-section-one .project-box-item .project-thumb figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.project-section-one .project-box-item .project-thumb figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 24px;
+}
+
+.project-section-one .project-box-item .project-thumb .project-box {
+  z-index: 2;
+}
+
+@media (max-width: 1399px) {
+  .project-section-one .project-box-item .project-thumb {
+    min-height: 560px;
+    height: 560px;
+  }
+}
+
+@media (max-width: 991px) {
+  .project-section-one .project-box-item .project-thumb {
+    min-height: 0;
+    height: auto;
+  }
+  .project-section-one .project-box-item .project-thumb figure {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+  .project-section-one .project-box-item .project-thumb figure img {
+    height: auto;
+  }
+}
+
+/* ------ Depoimentos ------ */
+.testimonial-section-one {
+  padding: 120px 0 150px;
+}
+
+.testimonial-section-one::before {
+  display: none;
+}
+
+.testimonial-section-one .sec-title {
+  margin-bottom: 44px;
+}
+
+.testimonial-section-one #scroll-container {
+  align-items: flex-start;
+}
+
+.testimonial-section-one .testi-wrap {
+  display: flex;
+}
+
+.testimonial-section-one .testimonial-wrapper {
+  width: 100%;
+}
+
+.testimonial-section-one .testimonial-wrapper .testi-thumb figure {
+  height: clamp(520px, calc(100vh - 210px), 650px);
+  margin: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.testimonial-section-one .testimonial-wrapper .testi-thumb figure img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .testimonial-section-one {
+    padding: 90px 0 100px;
+  }
+
+  .testimonial-section-one .testimonial-wrapper .testi-thumb figure {
+    height: auto;
+  }
+
+  .testimonial-section-one .testimonial-wrapper .testi-thumb figure img {
+    height: auto;
+  }
+}
+
+/* ------ Planos — novo design (navy + featured branco) ------ */
+.hablas-pricing-section {
+  position: relative;
+  z-index: 2;
+  padding: 130px 0 140px;
+  background: #000428;
+  overflow: hidden;
+}
+
+.hablas-pricing-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(46, 88, 255, 0.28), transparent 60%),
+    radial-gradient(50% 50% at 85% 100%, rgba(33, 196, 255, 0.18), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hablas-pricing-section .auto-container,
+.hablas-pricing-section .hablas-pricing-glow {
+  position: relative;
+  z-index: 1;
+}
+
+.hablas-pricing-section .sec-title {
+  margin-bottom: 28px;
+}
+
+.hablas-pricing-section .sub-title {
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #d9e7ff;
+}
+
+.hablas-pricing-lede {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 8px auto 0;
+  max-width: 640px;
+  text-align: center;
+}
+
+.hablas-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 72px;
+  align-items: stretch;
+}
+
+/* Card base */
+.hablas-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 30px 32px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  isolation: isolate;
+}
+
+.hablas-plan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(140% 80% at 50% 0%, rgba(46, 88, 255, 0.18), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hablas-plan:hover {
+  transform: translateY(-6px);
+  border-color: rgba(33, 196, 255, 0.45);
+}
+
+.hablas-plan:hover::before {
+  opacity: 1;
+}
+
+.hablas-plan-head {
+  position: relative;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hablas-plan-index {
+  display: block;
+  font-family: var(--title-font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12px;
+}
+
+.hablas-plan-name {
+  font-family: var(--title-font);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.hablas-plan-tag {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 44px;
+}
+
+.hablas-plan-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 26px;
+  color: #fff;
+}
+
+.hablas-plan-currency {
+  font-family: var(--title-font);
+  font-size: 22px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1;
+}
+
+.hablas-plan-amount {
+  font-family: var(--title-font);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hablas-plan-amount-text {
+  font-family: var(--title-font);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.hablas-plan-period {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-left: 2px;
+}
+
+.hablas-plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.hablas-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0;
+}
+
+.hablas-plan-features li i {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(33, 196, 255, 0.18);
+  color: #21c4ff;
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* CTA — outline em cards escuros, sólido no featured */
+.hablas-plan-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  margin-top: auto;
+}
+
+.hablas-plan-cta i {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.hablas-plan-cta:hover {
+  background: #2E58FF;
+  border-color: #2E58FF;
+  color: #fff;
+  text-decoration: none;
+}
+
+.hablas-plan-cta:hover i {
+  transform: translateX(4px);
+}
+
+.hablas-plan-cta--solid {
+  background: #2E58FF;
+  border-color: #2E58FF;
+  color: #fff;
+}
+
+.hablas-plan-cta--solid:hover {
+  background: #1c3fd9;
+  border-color: #1c3fd9;
+}
+
+/* Featured (Essential) — card branco, destacado */
+.hablas-plan--featured {
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #0a1230;
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px -20px rgba(0, 4, 40, 0.55);
+}
+
+.hablas-plan--featured::before {
+  background: radial-gradient(140% 80% at 50% 0%, rgba(33, 196, 255, 0.16), transparent 55%);
+  opacity: 1;
+}
+
+.hablas-plan--featured:hover {
+  transform: translateY(-18px);
+  border-color: #fff;
+}
+
+.hablas-plan--featured .hablas-plan-head {
+  border-bottom-color: rgba(10, 18, 48, 0.08);
+}
+
+.hablas-plan--featured .hablas-plan-index {
+  color: #6c7396;
+}
+
+.hablas-plan--featured .hablas-plan-name {
+  color: #000428;
+}
+
+.hablas-plan--featured .hablas-plan-tag {
+  color: #5a627e;
+}
+
+.hablas-plan--featured .hablas-plan-price {
+  color: #000428;
+}
+
+.hablas-plan--featured .hablas-plan-currency {
+  color: #6c7396;
+}
+
+.hablas-plan--featured .hablas-plan-period {
+  color: #6c7396;
+}
+
+.hablas-plan--featured .hablas-plan-features li {
+  color: #2a3151;
+}
+
+.hablas-plan--featured .hablas-plan-features li i {
+  background: rgba(46, 88, 255, 0.12);
+  color: #2E58FF;
+}
+
+.hablas-plan--featured .hablas-plan-cta {
+  background: #000428;
+  border-color: #000428;
+  color: #fff;
+}
+
+.hablas-plan--featured .hablas-plan-cta:hover {
+  background: #2E58FF;
+  border-color: #2E58FF;
+}
+
+/* "Mais escolhido" badge */
+.hablas-plan-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #21c4ff;
+  color: #000428;
+  font-family: var(--title-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px -10px rgba(33, 196, 255, 0.6);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199px) {
+  .hablas-pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .hablas-plan--featured {
+    transform: translateY(0);
+  }
+  .hablas-plan--featured:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hablas-pricing-section {
+    padding: 90px 0 100px;
+  }
+  .hablas-pricing-grid {
+    grid-template-columns: 1fr;
+    margin-top: 56px;
+  }
+  .hablas-plan {
+    padding: 32px 24px 28px;
+  }
+  .hablas-plan-amount {
+    font-size: 56px;
+  }
+}
+
+/* ------ Integrações ------ */
+.hablas-integrations-section {
+  background: #000428;
+  overflow: hidden;
+  padding: 155px 0 115px;
+  position: relative;
+  scroll-margin-top: 88px;
+}
+
+.hablas-integrations-section::before {
+  background: radial-gradient(circle at 80% 35%, rgba(46, 88, 255, 0.22), transparent 34%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hablas-integrations-section .auto-container {
+  position: relative;
+  z-index: 1;
+}
+
+.hablas-integrations-copy .sub-title {
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #d9e7ff;
+}
+
+.hablas-integrations-copy h2 {
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 24px 0 28px;
+}
+
+.hablas-integrations-copy p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0 0 34px;
+}
+
+.hablas-integrations-pills {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 34px;
+  max-width: 540px;
+}
+
+.hablas-integration-pill {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #fff;
+  display: flex;
+  font-size: 17px;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 22px;
+}
+
+.hablas-integration-pill i {
+  color: #21c4ff;
+  font-size: 21px;
+  width: 24px;
+}
+
+.hablas-integrations-copy .technet-button a {
+  background: #21c4ff;
+  color: #fff;
+}
+
+.hablas-integrations-marquee {
+  display: grid;
+  gap: 26px;
+  margin-left: 20px;
+  overflow: hidden;
+  padding: 20px 0;
+  position: relative;
+}
+
+.hablas-integrations-marquee::before,
+.hablas-integrations-marquee::after {
+  content: "";
+  height: 100%;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 92px;
+  z-index: 2;
+}
+
+.hablas-integrations-marquee::before {
+  background: linear-gradient(90deg, #000428 0%, rgba(0, 4, 40, 0) 100%);
+  left: 0;
+}
+
+.hablas-integrations-marquee::after {
+  background: linear-gradient(270deg, #000428 0%, rgba(0, 4, 40, 0) 100%);
+  right: 0;
+}
+
+.hablas-integration-row {
+  overflow: hidden;
+  width: 100%;
+}
+
+.hablas-integration-track {
+  display: flex;
+  gap: 26px;
+  width: max-content;
+}
+
+.row-left .hablas-integration-track {
+  animation: hablasMarqueeLeft 28s linear infinite;
+}
+
+.row-right .hablas-integration-track {
+  animation: hablasMarqueeRight 30s linear infinite;
+  transform: translateX(-50%);
+}
+
+.row-slow .hablas-integration-track {
+  animation-duration: 34s;
+}
+
+.hablas-integrations-marquee:hover .hablas-integration-track {
+  animation-play-state: paused;
+}
+
+.hablas-integration-card {
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+  border-radius: 22px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  display: flex;
+  height: 126px;
+  justify-content: center;
+  padding: 26px;
+  width: 126px;
+  flex: 0 0 126px;
+}
+
+.hablas-integration-card img {
+  display: block;
+  height: auto;
+  max-height: 72px;
+  max-width: 72px;
+  object-fit: contain;
+  width: auto;
+}
+
+@keyframes hablasMarqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes hablasMarqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 1199px) {
+  .hablas-integrations-copy h2 { font-size: 44px; }
+  .hablas-integrations-marquee {
+    gap: 18px;
+  }
+  .hablas-integration-track { gap: 18px; }
+  .hablas-integration-card {
+    height: 104px;
+    padding: 22px;
+    width: 104px;
+    flex-basis: 104px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hablas-integrations-section { padding: 90px 0; }
+  .hablas-integrations-copy { margin-bottom: 48px; }
+  .hablas-integrations-marquee { margin-left: 0; }
+}
+
+@media (max-width: 575px) {
+  .hablas-integrations-copy h2 { font-size: 34px; }
+  .hablas-integrations-copy p { font-size: 16px; }
+  .hablas-integration-pill {
+    font-size: 15px;
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+  .hablas-integrations-marquee { gap: 12px; }
+  .hablas-integration-track { gap: 12px; }
+  .hablas-integration-card {
+    border-radius: 14px;
+    height: 96px;
+    padding: 20px;
+    width: 96px;
+    flex-basis: 96px;
+  }
+  .hablas-integration-card img {
+    max-height: 58px;
+    max-width: 58px;
+  }
+}
+
+/* ------ Responsive improvements ------ */
+@media (max-width: 991px) {
+  .banner-section-one .banner-title h1 { font-size: 44px; }
+  .why-choose-counter { margin-bottom: 40px; }
+  .hablas-login-btn { display: none; }
+}
+
+@media (max-width: 768px) {
+  .banner-section-one .banner-title h1 { font-size: 32px; line-height: 1.2; }
+  .about-autor-box { flex-wrap: wrap; gap: 15px; }
+  .banner-botton-since { flex-direction: column; gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  .banner-section-one .banner-title h1 { font-size: 26px; }
+  .banner-info-box { flex-direction: column; gap: 20px; }
+}
